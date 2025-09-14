@@ -1,0 +1,21 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Document
+        link(rel="stylesheet", href="../css/style.css")
+    body 
+        - var games = [{title: 'Red Dead Redemption 2', releaseDate: '26 октября 2018', image: 'redDead.jpg'}, {title: 'Counter-Strike 2', releaseDate: '27 сентября 2023', image: 'Counter-Strike 2.webp'}, {title: 'Dota 2', releaseDate: '9 июля 2013', image: 'Dota 2.jpeg'}, {title: 'War Thunder', releaseDate: '15 августа 2013', image: 'War Thunder.jpg'}, {title: 'R.E.P.O.', releaseDate: '26 февраля 2025', image: 'R.E.P.O..jpg'}, {title: 'The Sims™ 4', releaseDate: '2 сентября 2014', image: 'The Sims™ 4.jpeg'}, {title: 'Terraria', releaseDate: '16 мая 2011', image: 'Terraria.webp'}]
+        .container
+            h1.title ИГРЫ
+            p.text Семь популярных игр из стима 
+            ul.grid
+                each game in games
+                    li.grid_item
+                        article.card 
+                            a.card_image(href="") 
+                                img(src=`../images/${game.image}`, alt="")
+                            h2.card_title 
+                                a(href="")=game.title 
+                            span.card_date="Дата выхода: "+ game.releaseDate
